@@ -118,6 +118,17 @@
     <p class="sheet-note">WhatsApp s’ouvre : choisis la conversation Twin et le message est prêt à partir.</p>
   </div>
 
+  <div class="confirm-backdrop" id="confirmBackdrop"></div>
+  <div class="confirm-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <div class="confirm-icon">🗑️</div>
+    <h3 id="confirmTitle">Supprimer cette note ?</h3>
+    <p id="confirmDesc">Elle sera retirée de ton téléphone.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancel" type="button">Garder</button>
+      <button class="btn btn-danger" id="confirmDelete" type="button">Supprimer</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
 
   <nav class="bottom-nav">
