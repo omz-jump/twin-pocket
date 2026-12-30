@@ -200,3 +200,14 @@ img{display:block}
   .hero{padding:28px 28px;min-height:245px}
   .hero-copy{max-width:60%}
 }
+
+/* Custom confirm dialog */
+.confirm-backdrop{position:fixed;inset:0;z-index:70;background:rgba(2,8,16,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.confirm-backdrop.open{opacity:1;pointer-events:auto}
+.confirm-dialog{position:fixed;z-index:80;left:50%;top:50%;width:min(330px,calc(100vw - 42px));padding:24px 20px 18px;text-align:center;border-radius:30px;border:1px solid rgba(200,225,255,.16);background:linear-gradient(158deg,#173452 0%,#0d2037 66%,#0b1b30 100%);box-shadow:0 30px 85px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.92);transition:opacity .24s ease,transform .32s cubic-bezier(.3,1.35,.5,1)}
+.confirm-dialog.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.confirm-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:19px;display:grid;place-items:center;font-size:26px;background:rgba(255,120,120,.13);border:1px solid rgba(255,139,139,.2);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.confirm-dialog h3{margin:0 0 6px;font-size:19px;font-weight:850;letter-spacing:-.03em}
+.confirm-dialog p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:19px}
+.btn-danger{background:linear-gradient(135deg,#ff6b6b,#ff8a65);color:#2d0b0b;box-shadow:0 12px 28px rgba(255,107,107,.22),inset 0 1px 0 rgba(255,255,255,.28)}
