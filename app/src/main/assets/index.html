@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07111F">
+  <title>Twin Pocket</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge"><img src="stickers/eclair.webp" alt="Mascotte Twin"></div>
+        <div>
+          <div class="brand-name">Twin <em>Pocket</em></div>
+          <div class="greeting" id="greeting">Bonsoir, Adam</div>
+        </div>
+      </div>
+      <div class="date-pill" id="datePill">30 déc.</div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-demandes">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">TON COPILOTE, HORS LIGNE</span>
+            <h1>On attaque <span>quoi&nbsp;?</span></h1>
+            <p>Choisis une demande, ajuste-la, puis envoie-la à Twin sur WhatsApp.</p>
+          </div>
+          <img class="hero-mascot" src="stickers/eclair.webp" alt="Twin prêt à agir">
+        </div>
+
+        <div class="section-head">
+          <h2>Demandes express</h2>
+          <span>Appuie pour ouvrir</span>
+        </div>
+        <div class="prompt-grid" id="promptGrid"></div>
+
+        <div class="tip-card">
+          <div class="tip-icon">💡</div>
+          <div>
+            <strong>Le petit plus</strong>
+            <p>Tes notes et tes rituels restent sur ton téléphone. Rien ne part sans que tu appuies sur envoyer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-routines">
+        <div class="view-head">
+          <span class="eyebrow">RITUELS</span>
+          <h1>Ta journée, <span>en rythme.</span></h1>
+          <p>Trois moments, quelques cases. Tes progrès repartent à zéro chaque matin.</p>
+        </div>
+
+        <div class="ritual-hero">
+          <img id="ritualMascot" src="stickers/eclair.webp" alt="Mascotte Twin">
+          <div class="ritual-body">
+            <div class="ritual-kicker">Progression du jour</div>
+            <h2 id="ritualMessage">On démarre en douceur.</h2>
+            <div class="progress-track"><div class="progress-fill" id="ritualBar"></div></div>
+            <div class="ritual-meta"><span id="ritualCount">0 fait</span><strong id="ritualPct">0%</strong></div>
+          </div>
+        </div>
+
+        <div id="routinesContainer"></div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="view-head">
+          <span class="eyebrow">NOTES ÉCLAIR</span>
+          <h1>Une idée&nbsp;? <span>Capte-la.</span></h1>
+          <p>Note tout ce qui passe, puis envoie-le à Twin quand tu veux.</p>
+        </div>
+
+        <div class="notes-compose">
+          <textarea id="noteInput" maxlength="1200" rows="3" placeholder="Une idée, un devoir, un truc à ne pas oublier…"></textarea>
+          <div class="compose-foot">
+            <span class="hint">Sauvegardé sur ce téléphone</span>
+            <button class="primary-btn" id="addNote" type="button">
+              <span>Ajouter</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-head notes-head">
+          <h2>Mes notes</h2>
+          <span class="count-chip" id="notesCount">0</span>
+        </div>
+        <div id="notesList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-icon" id="sheetIcon">⚡</div>
+      <div>
+        <h2 id="sheetTitle">Demande</h2>
+        <p id="sheetSubtitle">Ajuste le texte avant de l’envoyer.</p>
+      </div>
+      <button class="sheet-close" id="sheetClose" aria-label="Fermer" type="button">×</button>
+    </div>
+    <textarea id="sheetText" rows="7"></textarea>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="sheetCopy" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Copier
+      </button>
+      <button class="btn btn-primary" id="sheetSend" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Envoyer sur WhatsApp
+      </button>
+    </div>
+    <p class="sheet-note">WhatsApp s’ouvre : choisis la conversation Twin et le message est prêt à partir.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-view="demandes" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12L13 2z"/></svg>
+        <span>Demandes</span>
+      </button>
+      <button class="nav-btn" data-view="routines" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5"/></svg>
+        <span>Rituels</span>
+      </button>
+      <button class="nav-btn" data-view="notes" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4zM13.5 6.5l4 4"/><path d="M14 4h6v6"/></svg>
+        <span>Notes</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
