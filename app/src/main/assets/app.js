@@ -28,6 +28,7 @@
       text: "Cherche une information fiable sur ce sujet et donne-moi les sources : " }
   ];
 
+  var pendingDeleteId = null;
   var toastTimer = null;
   function toast(msg) {
     var el = $('#toast');
@@ -81,6 +82,18 @@
     backdrop.classList.remove('open');
     sheet.classList.remove('open');
     sheet.setAttribute('aria-hidden', 'true');
+  }
+
+  function openConfirm(id) {
+    pendingDeleteId = id;
+    $('#confirmBackdrop').classList.add('open');
+    $('#confirmDialog').classList.add('open');
+  }
+
+  function closeConfirm() {
+    pendingDeleteId = null;
+    $('#confirmBackdrop').classList.remove('open');
+    $('#confirmDialog').classList.remove('open');
   }
 
   function copyText(text) {
@@ -262,7 +275,21 @@
 
   $('#sheetClose').addEventListener('click', closeComposer);
   backdrop.addEventListener('click', closeComposer);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeComposer(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if ($('#confirmDialog').classList.contains('open')) closeConfirm();
+    else closeComposer();
+  });
+  $('#confirmCancel').addEventListener('click', closeConfirm);
+  $('#confirmBackdrop').addEventListener('click', closeConfirm);
+  $('#confirmDelete').addEventListener('click', function () {
+    var id = pendingDeleteId;
+    if (!id) { closeConfirm(); return; }
+    writeJSON(NOTES_KEY, getNotes().filter(function (n) { return n.id !== id; }));
+    closeConfirm();
+    renderNotes();
+    toast('Note supprimée');
+  });
 
   $('#sheetCopy').addEventListener('click', function () {
     var text = sheetText.value.trim();
@@ -333,11 +360,7 @@
     if (!note) return;
     var action = btn.getAttribute('data-action');
     if (action === 'delete') {
-      if (window.confirm('Supprimer cette note ?')) {
-        writeJSON(NOTES_KEY, notes.filter(function (n) { return n.id !== id; }));
-        renderNotes();
-        toast('Note supprimée');
-      }
+      openConfirm(id);
     } else if (action === 'copy') {
       copyText(note.text).then(function () { toast('Note copiée ✓'); });
     } else if (action === 'send') {
